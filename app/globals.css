@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+.react-grid-item.react-grid-placeholder {
+  background: #534AB7;
+  opacity: 0.15;
+  border-radius: 8px;
+}
+.react-resizable-handle { opacity: 0; transition: opacity 0.15s; }
+.react-grid-item:hover .react-resizable-handle { opacity: 1; }
+.react-resizable-handle::after { border-color: #534AB7 !important; }
