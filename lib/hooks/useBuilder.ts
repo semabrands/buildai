@@ -16,6 +16,7 @@ interface BuilderState {
   setCurrentPage:   (id: string) => void;
   addPage:          (name: string) => void;
   deletePage:       (id: string) => void;
+  replaceApp:       (pages: Page[], theme: Theme, name: string) => void;
 
   // Components
   selectedId:       string | null;
@@ -82,6 +83,21 @@ export const useBuilder = create<BuilderState>((set, get) => ({
     if (!project || project.pages.length <= 1) return;
     const pages = project.pages.filter(p => p.id !== id);
     set({ project: { ...project, pages }, currentPageId: pages[0].id, currentPage: pages[0] });
+  },
+
+  replaceApp: (pages, theme, name) => {
+    const { project } = get();
+    if (!project) return;
+    const updated = { ...project, name, pages, theme };
+    const currentPage = pages[0] ?? null;
+    set({
+      project: updated,
+      currentPageId: currentPage?.id ?? null,
+      currentPage,
+      selectedId: null,
+      history: [],
+      historyIndex: -1,
+    });
   },
 
   // ── Components ─────────────────────────────────────────────────────────────
